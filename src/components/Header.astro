@@ -3,15 +3,28 @@ import { SITE_TITLE } from "../consts"
 import HeaderLink from "./HeaderLink.astro"
 ---
 
-<header>
-  <nav>
-    <h2>
-      <a href="/">{SITE_TITLE}</a>
-    </h2>
-    <div>
-      <HeaderLink href="/">Home</HeaderLink>
-      <HeaderLink href="/projects">Projects</HeaderLink>
-      <HeaderLink href="/about">About</HeaderLink>
-    </div>
+<header class="site-header">
+  <h2 class="wordmark">
+    <a href="/" class="wordmark">
+      {SITE_TITLE}
+    </a>
+  </h2>
+  <nav class="header-nav">
+    <HeaderLink href="/">Home</HeaderLink>
+    <HeaderLink href="/projects">Projects</HeaderLink>
+    <HeaderLink href="/about">About</HeaderLink>
   </nav>
 </header>
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .header-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+</style>

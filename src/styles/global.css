@@ -1,0 +1,120 @@
+/* CSS reset adapted from Tailwind's preflight: https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/preflight.css */
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+  border: 0 solid;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+/* https://tailwindcss.com/docs/preflight#accessibility-considerations */
+/* Not keeping this one in case I forget to do role="list" */
+/* ol,
+ul,
+menu {
+  list-style: none;
+} */
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  font: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  border-radius: 0; /* 2 */
+  background-color: transparent; /* 3 */
+  opacity: 1; /* 4 */
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* From Josh Comeau's reset: https://www.joshwcomeau.com/css/custom-css-reset/ */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* End of reset */
+
+/* Site styles */
+body {
+  min-height: 100dvh;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+p {
+  hyphens: auto;
+}
+
+a:hover {
+  text-decoration: underline;
+}
