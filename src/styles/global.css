@@ -13,6 +13,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 h1,
@@ -102,21 +103,82 @@ h6 {
 
 /* End of reset */
 
+/* Theme */
+:root {
+  --color-background: hsl(255, 20%, 99%);
+  --color-accent: hsl(255, 58%, 50%);
+  --color-text-primary: hsl(255, 6%, 10%);
+
+  /* Space to leave on the sides for mobile */
+  --mobile-padding: 1.25rem;
+}
+
 /* Site styles */
 body {
-  font-size: 16px;
-  font-family: sans-serif, ui-sans-serif, system-ui;
-  color: #303030;
+  font-size: 17px;
+  font-family: var(--font-inter), sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
 
   min-height: 100dvh;
   margin: 0 auto;
+  padding-inline: var(--mobile-padding);
   width: 100%;
-  max-width: 40rem;
-  line-height: 1.5;
+  max-width: calc(600px + (2 * var(--mobile-padding)));
+  line-height: 1.65;
+}
+
+ul,
+ol {
+  padding-left: 1.25em;
 }
 
 p + p {
   margin-top: 1em;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.875rem;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+  margin-top: 2rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin-top: 1.75rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  margin-top: 1.5rem;
+}
+
+/* Links */
+a {
+  color: var(--color-accent);
 }
 
 a:hover {

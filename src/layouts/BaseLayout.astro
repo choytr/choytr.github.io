@@ -30,4 +30,7 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props
   .content {
     padding: 2.5rem 0;
   }
+  .content > :global(:first-child) {
+    margin-top: 0;
+  }
 </style>
