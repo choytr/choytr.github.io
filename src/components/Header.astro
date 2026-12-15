@@ -4,9 +4,9 @@ import HeaderLink from "./HeaderLink.astro"
 ---
 
 <header class="site-header">
-  <span class="wordmark">
-    <a href="/">{SITE_TITLE}</a>
-  </span>
+  <a class="wordmark" href="/">
+    {SITE_TITLE}
+  </a>
   <nav class="header-nav">
     <HeaderLink href="/">Home</HeaderLink>
     <HeaderLink href="/projects">Projects</HeaderLink>
@@ -24,13 +24,11 @@ import HeaderLink from "./HeaderLink.astro"
     border-bottom: 1px solid lightgray;
   }
 
-  .site-header a {
-    color: var(--color-text-primary);
-  }
-
   .wordmark {
-    font-size: larger;
+    color: var(--color-text-primary);
+    font-size: var(--text-lg);
     font-weight: 700;
+    text-decoration: none;
   }
 
   .header-nav {

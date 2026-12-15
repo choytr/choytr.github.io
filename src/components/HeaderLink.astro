@@ -13,7 +13,17 @@ const isActive = href === pathname || href === "/" + (subpath?.[0] || "")
   <slot />
 </a>
 <style>
+  a {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+  }
+  a:hover {
+    color: var(--color-text-primary);
+  }
   a.active {
+    color: var(--color-accent);
     text-decoration: underline;
   }
 </style>

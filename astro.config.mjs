@@ -9,8 +9,8 @@ export default defineConfig({
   integrations: [sitemap()],
   fonts: [{
     provider: fontProviders.fontsource(),
-    name: "Inter",
-    cssVariable: "--font-inter",
+    name: "Geist",
+    cssVariable: "--font-sans",
     weights: [400, 700],
     styles: ["normal", "italic"],
     subsets: ["latin", "latin-ext"],

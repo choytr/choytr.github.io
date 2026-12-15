@@ -4,7 +4,11 @@ layout: "@/layouts/BaseLayout.astro"
 
 # Hello
 
-Hi, I'm Truman! I'm a software developer---see a list of my projects [here](/projects), or read more about me [here](/about).
+Hi, I'm Truman! I'm a software developer---see a list of my projects on my [projects page](/projects "Link to my projects page"), or read more about me on my [about page](/about "Link to my about page").
+
+I’m a software engineer with both frontend and backend experience. I’m currently a master’s student at University of Hawaiʻi at Mānoa studying computer science, expecting to graduate in Fall 2026. I’m also a developer working on the Malama Go platform.
+
+## First heading
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras facilisis lectus porttitor ultricies malesuada. Vestibulum egestas non purus ac dapibus. Morbi in consectetur ante. Maecenas congue id dui id ornare. Nunc efficitur lobortis justo. Aenean consequat magna tempus urna consectetur convallis. Morbi at pharetra orci. Mauris rutrum maximus porta. Mauris feugiat erat et est egestas, nec lacinia lorem tincidunt. Vivamus aliquet, nunc sit amet porta volutpat, leo velit dignissim nisi, et molestie ipsum metus a tortor.
 
