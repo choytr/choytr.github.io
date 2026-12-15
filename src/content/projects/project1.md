@@ -1,8 +1,7 @@
 ---
 title: "Project One"
-description: "Lorem ipsum dolor sit amet"
-pubDate: "Jul 08 2022"
-heroImage: "@/assets/blog-placeholder-about.jpg"
+description: "Description of project 1."
+projectDate: "Dec 01 2026"
 ---
 
 This is my first project.

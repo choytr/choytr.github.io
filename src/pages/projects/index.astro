@@ -1,11 +1,10 @@
 ---
-import { Image } from "astro:assets"
 import { getCollection } from "astro:content"
 import FormattedDate from "../../components/FormattedDate.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 
 const posts = (await getCollection("projects")).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  (a, b) => b.data.projectDate.valueOf() - a.data.projectDate.valueOf(),
 )
 ---
 
@@ -16,17 +15,9 @@ const posts = (await getCollection("projects")).sort(
       {posts.map(post => (
         <li>
           <a href={`/projects/${post.id}/`}>
-            {post.data.heroImage && (
-              <Image
-                width={720}
-                height={360}
-                src={post.data.heroImage}
-                alt=""
-              />
-            )}
             <h4>{post.data.title}</h4>
             <p>
-              <FormattedDate date={post.data.pubDate} />
+              <FormattedDate date={post.data.projectDate} />
             </p>
           </a>
         </li>

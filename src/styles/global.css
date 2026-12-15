@@ -104,15 +104,19 @@ h6 {
 
 /* Site styles */
 body {
+  font-size: 16px;
+  font-family: sans-serif, ui-sans-serif, system-ui;
+  color: #303030;
+
   min-height: 100dvh;
   margin: 0 auto;
   width: 100%;
-  max-width: 600px;
+  max-width: 40rem;
   line-height: 1.5;
 }
 
-p {
-  hyphens: auto;
+p + p {
+  margin-top: 1em;
 }
 
 a:hover {

@@ -1,8 +1,27 @@
 ---
 ---
 
-<footer>
-  <a href="https://github.com/choytr" rel="noreferrer">
+<footer class="site-footer">
+  <a href="mailto:choyktr@gmail.com">Email</a>
+  <a href="https://github.com/choytr" target="_blank" rel="noreferrer">
     GitHub
   </a>
+  <a href="{{ site.data.contact.linkedin }}" target="_blank" rel="noreferrer">
+    LinkedIn
+  </a>
+  <a href="/assets/resume.pdf" target="_blank" rel="noreferrer">
+    Resume
+  </a>
 </footer>
+<style>
+  .site-footer {
+    display: flex;
+    justify-content: start;
+    gap: 1rem;
+    align-items: center;
+
+    height: 4rem;
+
+    border-top: 1px solid lightgray;
+  }
+</style>
