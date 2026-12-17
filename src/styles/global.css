@@ -1,3 +1,5 @@
+@import "@/styles/prose.css";
+
 /* CSS reset adapted from Tailwind's preflight: https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/preflight.css */
 *,
 ::after,
@@ -153,18 +155,6 @@ body {
   line-height: 1.65;
 }
 
-ul,
-ol {
-  padding-inline-start: 2em;
-}
-
-/* This adds the same amounf of space between all paragraphs and lists. */
-/* Not headings though: those have their own top margins. */
-:is(p, ul, ol) + :is(p, ul, ol) {
-  margin-block-start: 1em;
-}
-
-/* Headings */
 h1,
 h2,
 h3,
@@ -174,33 +164,16 @@ h6 {
   font-weight: 700;
   color: var(--color-text-primary);
   text-wrap: balance;
-  margin-block: var(--spacing-7) var(--spacing-3);
-  line-height: 1.2;
 }
 
 h1 {
-  font-size: var(--text-2xl);
   letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: var(--text-xl);
   letter-spacing: -0.015em;
 }
 
-h3 {
-  font-size: var(--text-lg);
-  margin-block-start: var(--spacing-6);
-}
-
-h4,
-h5,
-h6 {
-  font-size: inherit;
-  margin-block-start: 1.5rem;
-}
-
-/* Links */
 a {
   color: var(--color-accent);
 }

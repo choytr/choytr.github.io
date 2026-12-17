@@ -1,0 +1,61 @@
+.prose {
+  ul,
+  ol {
+    padding-inline-start: 2em;
+  }
+
+  /* This adds the same amount of space between all paragraphs and lists. */
+  /* Not headings though: those have their own top margins. */
+  :is(p, ul, ol) + :is(p, ul, ol) {
+    margin-block-start: 1em;
+  }
+
+  /* Headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block: var(--spacing-7) var(--spacing-3);
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    margin-block-start: var(--spacing-6);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: inherit;
+    margin-block-start: 1.5rem;
+  }
+
+  /* Links */
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    /* Sets the underline color to the link's color at half the opacity */
+    text-decoration-color: rgb(from currentColor r g b / 0.5);
+  }
+
+  a:hover {
+    /* Bring it back to full opacity on hover */
+    text-decoration-color: currentColor;
+  }
+
+  /* Override any top margins for the very first thing in the writing */
+  > :first-child {
+    margin-block-start: 0;
+  }
+}

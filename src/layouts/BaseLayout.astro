@@ -21,16 +21,15 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props
   <body>
     <Header />
     <main class="content">
-      <slot />
+      <article class="prose">
+        <slot />
+      </article>
     </main>
     <Footer />
   </body>
 </html>
 <style>
   .content {
-    padding: 2.5rem 0;
-  }
-  .content > :global(:first-child) {
-    margin-block-start: 0;
+    padding: var(--spacing-8) 0;
   }
 </style>
