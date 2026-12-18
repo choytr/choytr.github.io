@@ -5,8 +5,7 @@ import js from "@eslint/js"
 import tseslint from "typescript-eslint"
 import eslintPluginAstro from "eslint-plugin-astro"
 
-export default defineConfig(
-  globalIgnores([".astro/", "dist/"]), {
+export default defineConfig(globalIgnores([".astro/", "dist/"]), {
   files: ["**/*.{js,mjs,ts,astro}"],
   extends: [
     js.configs.recommended,

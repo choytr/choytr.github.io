@@ -113,8 +113,8 @@ h6 {
   --color-background: light-dark(hsl(255, 15%, 99%), hsl(240, 5%, 8%));
   --color-accent: light-dark(hsl(255, 58%, 56%), rgb(185, 166, 255));
   --color-border: light-dark(hsl(0, 0%, 83%), hsl(220, 16%, 25%));
-  --color-text-secondary: light-dark(hsl(255, 6%, 35%), hsl(250, 6%, 65%));
-  --color-text-primary: light-dark(hsl(255, 6%, 10%), hsl(60, 6%, 85%));
+  --color-text-secondary: light-dark(hsl(255, 6%, 42%), hsl(250, 6%, 65%));
+  --color-text-primary: light-dark(hsl(255, 8%, 18%), hsl(60, 6%, 85%));
 }
 
 :root {
@@ -127,6 +127,7 @@ h6 {
   --spacing-6: 1.5rem; /* 24px */
   --spacing-7: 2rem; /* 32px */
   --spacing-8: 2.5rem; /* 40px */
+  --spacing-9: 3rem; /* 48px */
 
   /* Text size system */
   --text-sm: 0.9375rem; /* 15px */
@@ -143,7 +144,8 @@ h6 {
 body {
   font-size: var(--text-base);
   font-weight: 400;
-  font-family: var(--font-sans), sans-serif;
+  font-family: var(--font-body), sans-serif;
+
   background-color: var(--color-background);
   color: var(--color-text-primary);
 
@@ -152,7 +154,7 @@ body {
   padding-inline: var(--mobile-padding);
   width: 100%;
   max-width: calc(600px + (2 * var(--mobile-padding)));
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 h1,
@@ -161,17 +163,25 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 700;
+  font-weight: 600;
+  font-family: var(--font-heading), sans-serif;
   color: var(--color-text-primary);
   text-wrap: balance;
+  line-height: 1.2;
 }
 
 h1 {
+  font-size: var(--text-2xl);
   letter-spacing: -0.025em;
 }
 
 h2 {
+  font-size: var(--text-xl);
   letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--text-lg);
 }
 
 a {
