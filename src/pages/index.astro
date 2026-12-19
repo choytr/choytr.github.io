@@ -1,7 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { EXPERIENCES, PROJECTS } from "@/consts"
 import Timeframe from "@/components/Timeframe.astro"
+import { getCollection } from "astro:content"
+
+const experiences = (await getCollection("experiences"))
+  .map(entry => entry.data)
+  .toSorted((a, b) => a.order - b.order)
+
+const projects = (await getCollection("projects"))
+  .map(entry => entry.data)
+  .toSorted((a, b) => a.order - b.order)
 ---
 
 <BaseLayout>
@@ -9,7 +17,7 @@ import Timeframe from "@/components/Timeframe.astro"
     <h1 class="sr-only">Truman Choy</h1>
     <p>
       Hi, I’m Truman! I’m a master’s student at University of Hawaiʻi at Mānoa
-      studying computer science, expecting to graduate in Fall 2026. I’m also a
+      studying computer science, expecting to graduate in Spring 2027. I’m also a
       full-stack developer working on the{" "}
       <a href="https://malamago.com" target="_blank" rel="noreferrer">
         Malama Go
@@ -21,7 +29,7 @@ import Timeframe from "@/components/Timeframe.astro"
   <section class="list-section">
     <h2>Experience</h2>
     <ol>
-      {EXPERIENCES.map(e => (
+      {experiences.map(e => (
         <li>
           <b class="name">{e.name}</b>
           <span class="dash" />
@@ -35,7 +43,7 @@ import Timeframe from "@/components/Timeframe.astro"
   <section class="list-section">
     <h2>Projects</h2>
     <ol>
-      {PROJECTS.map(p => (
+      {projects.map(p => (
         <li>
           <b class="name">{p.name}</b>
           <span class="dash" />

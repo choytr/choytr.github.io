@@ -1,9 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content"
-import FormattedDate from "../components/FormattedDate.astro"
 import BaseLayout from "./BaseLayout.astro"
 
-type Props = CollectionEntry<"projects">["data"]
+type Props = CollectionEntry<"projectPosts">["data"]
 
 const { title, description, projectDate } = Astro.props
 ---
@@ -12,7 +11,7 @@ const { title, description, projectDate } = Astro.props
   <article class="prose">
     <h1>{title}</h1>
     <div>
-      <FormattedDate date={projectDate} />
+      {typeof projectDate === "number" ? projectDate : projectDate.start}
     </div>
     <hr />
     <p>{description}</p>

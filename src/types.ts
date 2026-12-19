@@ -1,1 +1,4 @@
-export type TimeFrame = number | { start: number; end: number | "present" }
+import { z } from "astro/zod"
+import { zTimeframe } from "@/content.config"
+
+export type TimeFrame = z.infer<typeof zTimeframe>

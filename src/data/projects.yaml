@@ -1,0 +1,30 @@
+- id: portfolio
+  name: This site
+  description: My portfolio.
+  timeframe: 2026
+- id: pisa-2025-viz
+  name: PISA 2025 Viz
+  description: Visualization of the AI-related components of the PISA 2025 dataset.
+  timeframe: 2026
+- id: ai-wod
+  name: AI in the WOD
+  description: Research paper on cognitive offloading in AI use in software engineering education.
+  timeframe: 2026
+- id: where-da-bus
+  name: Where Da Bus
+  description: Replacement for Da Bus, a deprecated bus-tracking app for Hawaiʻi.
+  timeframe: 2026
+- id: npm-developer-survey
+  name: npm developer survey
+  description: Survey and paper on npm developers’ security practices and perceptions.
+  timeframe: 2025
+- id: ai-catering
+  name: AI catering app
+  description: Undergraduate capstone project, continued under contract with the client.
+  timeframe: 2025
+- id: rainfall-atlas
+  name: Rainfall Atlas of Hawaiʻi
+  description: Rebuilt a deprecated rainfall visualization app.
+  timeframe:
+    start: 2023
+    end: 2025
