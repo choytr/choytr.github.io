@@ -10,7 +10,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "lint": "eslint src",
-    "prettier": "prettier *.mjs src --write",
+    "prettier": "prettier *.mjs src --write --list-different",
     "astro": "astro"
   },
   "dependencies": {
