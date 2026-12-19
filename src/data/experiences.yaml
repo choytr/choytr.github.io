@@ -1,20 +1,20 @@
-- id: mgo
+mgo:
   name: Malama Go
-  description: Contractor
+  role: Contractor
   timeframe:
     start: 2025
     end: present
-- id: zippys-internship
+zippys-internship:
   name: Piʻikū Co. x Zippy’s
-  description: Intern
+  role: Intern
   timeframe: 2025
-- id: vanta-internship
+vanta-internship:
   name: Vanta.gg
-  description: Intern
+  role: Intern
   timeframe: 2023
-- id: hcdp-reu
+hcdp-reu:
   name: Hawaii Climate Data Portal
-  description: REU Student
+  role: REU Student
   timeframe:
     start: 2023
     end: 2025

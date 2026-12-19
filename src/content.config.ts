@@ -3,41 +3,43 @@ import { glob, file } from "astro/loaders"
 import { z } from "astro/zod"
 import { parse } from "yaml"
 
-const zTimeframe = z
+export const zTimeframe = z
   .int()
   .or(z.object({ start: z.int(), end: z.int().or(z.literal("present")) }))
 
+// Parser to impose an ordering on the parsed .yaml objects.
+// Since we have no control over the ordering in the collections, we inject an order number for each entry.
+const parseYamlWithOrder = (text: string) => {
+  const parsed: unknown = parse(text)
+  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+    throw new Error("Input yaml must be an object")
+  }
+  return Object.entries(parsed).map(([key, value], index) => ({
+    id: key,
+    ...value,
+    order: index,
+  }))
+}
+
 const experiences = defineCollection({
-  loader: file("./src/data/experiences.yaml", {
-    parser: (text: string) =>
-      parse(text).map((experience: object, index: number) => ({
-        ...experience,
-        order: index,
-      })),
-  }),
+  loader: file("./src/data/experiences.yaml", { parser: parseYamlWithOrder }),
   schema: () =>
     z.object({
       name: z.string(),
-      description: z.string().optional(),
+      role: z.string(),
       timeframe: zTimeframe,
       order: z.number(),
     }),
 })
 
 const projects = defineCollection({
-  loader: file("./src/data/projects.yaml", {
-    parser: text =>
-      parse(text).map((project: object, index: number) => ({
-        ...project,
-        order: index,
-      })),
-  }),
+  loader: file("./src/data/projects.yaml", { parser: parseYamlWithOrder }),
   schema: () =>
     z.object({
-      id: z.string(),
       name: z.string(),
-      description: z.string().optional(),
+      description: z.string(),
       timeframe: zTimeframe,
+      featured: z.boolean().optional(),
       order: z.number(),
     }),
 })

@@ -10,6 +10,7 @@ const experiences = (await getCollection("experiences"))
 const projects = (await getCollection("projects"))
   .map(entry => entry.data)
   .toSorted((a, b) => a.order - b.order)
+  .filter(p => p.featured)
 ---
 
 <BaseLayout>
@@ -17,8 +18,8 @@ const projects = (await getCollection("projects"))
     <h1 class="sr-only">Truman Choy</h1>
     <p>
       Hi, I’m Truman! I’m a master’s student at University of Hawaiʻi at Mānoa
-      studying computer science, expecting to graduate in Spring 2027. I’m also a
-      full-stack developer working on the{" "}
+      studying computer science, expecting to graduate in Spring 2027. I’m also
+      a full-stack developer working on the{" "}
       <a href="https://malamago.com" target="_blank" rel="noreferrer">
         Malama Go
       </a>{" "}
@@ -27,21 +28,7 @@ const projects = (await getCollection("projects"))
   </section>
 
   <section class="list-section">
-    <h2>Experience</h2>
-    <ol>
-      {experiences.map(e => (
-        <li>
-          <b class="name">{e.name}</b>
-          <span class="dash" />
-          <Timeframe class="timeframe" timeframe={e.timeframe} />
-          <span class="description">{e.description}</span>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="list-section">
-    <h2>Projects</h2>
+    <h2>Selected projects</h2>
     <ol>
       {projects.map(p => (
         <li>
@@ -53,8 +40,22 @@ const projects = (await getCollection("projects"))
       ))}
     </ol>
     <a class="all-link" href="/projects">
-      All projects &rarr;
+      All projects
     </a>
+  </section>
+
+  <section class="list-section">
+    <h2>Experience</h2>
+    <ol>
+      {experiences.map(e => (
+        <li>
+          <b class="name">{e.name}</b>
+          <span class="dash" />
+          <Timeframe class="timeframe" timeframe={e.timeframe} />
+          <span class="description">{e.role}</span>
+        </li>
+      ))}
+    </ol>
   </section>
 </BaseLayout>
 <style>

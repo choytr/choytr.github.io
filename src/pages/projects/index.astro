@@ -3,7 +3,7 @@ import { getCollection } from "astro:content"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 
 const posts = (await getCollection("projects"))
-  .map(e => e.data)
+  .map(e => ({ id: e.id, ...e.data }))
   .sort((a, b) => a.order - b.order)
 ---
 
