@@ -9,11 +9,13 @@ const { title, description, projectDate } = Astro.props
 ---
 
 <BaseLayout>
-  <h1>{title}</h1>
-  <div>
-    <FormattedDate date={projectDate} />
-  </div>
-  <hr />
-  <p>{description}</p>
-  <slot />
+  <article class="prose">
+    <h1>{title}</h1>
+    <div>
+      <FormattedDate date={projectDate} />
+    </div>
+    <hr />
+    <p>{description}</p>
+    <slot />
+  </article>
 </BaseLayout>

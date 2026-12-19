@@ -9,7 +9,7 @@ const posts = (await getCollection("projects")).sort(
 ---
 
 <BaseLayout>
-  <section>
+  <section class="prose">
     <p>This is the list of my projects.</p>
     <ul>
       {posts.map(post => (

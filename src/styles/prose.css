@@ -12,11 +12,11 @@
 
   /* Headings */
   h1 {
-    margin-block: var(--spacing-9) var(--spacing-3);
+    margin-block: var(--spacing-8) var(--spacing-3);
   }
 
   h2 {
-    margin-block: var(--spacing-8) var(--spacing-3);
+    margin-block: var(--spacing-7) var(--spacing-3);
   }
 
   h3 {

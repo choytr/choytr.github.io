@@ -112,7 +112,7 @@ h6 {
   /* Dark mode colors mostly from Monoline: https://github.com/ondelva/astro-theme-monoline */
   --color-background: light-dark(hsl(255, 15%, 99%), hsl(240, 5%, 8%));
   --color-accent: light-dark(hsl(255, 58%, 56%), rgb(185, 166, 255));
-  --color-border: light-dark(hsl(0, 0%, 83%), hsl(220, 16%, 25%));
+  --color-muted: light-dark(hsl(0, 0%, 83%), hsl(220, 16%, 30%));
   --color-text-secondary: light-dark(hsl(255, 6%, 42%), hsl(250, 6%, 65%));
   --color-text-primary: light-dark(hsl(255, 8%, 18%), hsl(60, 6%, 85%));
 }
@@ -144,6 +144,7 @@ h6 {
 body {
   font-size: var(--text-base);
   font-weight: 400;
+  /* All fonts are defined in astro.config.mjs */
   font-family: var(--font-body), sans-serif;
 
   background-color: var(--color-background);
@@ -154,7 +155,7 @@ body {
   padding-inline: var(--mobile-padding);
   width: 100%;
   max-width: calc(600px + (2 * var(--mobile-padding)));
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 h1,

@@ -1,0 +1,123 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { EXPERIENCES, PROJECTS } from "@/consts"
+---
+
+<BaseLayout>
+  <section class="prose">
+    <h1 class="sr-only">Truman Choy</h1>
+    <p>
+      Hi, I’m Truman! I’m a master’s student at University of Hawaiʻi at Mānoa
+      studying computer science, expecting to graduate in Fall 2026. I’m also a
+      full-stack developer working on the{" "}
+      <a href="https://malamago.com" target="_blank" rel="noreferrer">
+        Malama Go
+      </a>{" "}
+      platform.
+    </p>
+  </section>
+
+  <section class="list-section">
+    <h2>Experience</h2>
+    <ol>
+      {EXPERIENCES.map(e => (
+        <li>
+          <b class="name">{e.name}</b>
+          <span class="dash" />
+          <time class="timeframe">{e.timeframe}</time>
+          <span class="description">{e.description}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="list-section">
+    <h2>Projects</h2>
+    <ol>
+      {PROJECTS.map(p => (
+        <li>
+          <b class="name">{p.name}</b>
+          <span class="dash" />
+          {/* TODO: implement this as <time> tags. Needs to be two tags if the timeframe spans multiple years. If ongoing (present), wrap the "present" text in a span.*/}
+          <span class="timeframe">{p.timeframe}</span>
+          <span class="description">{p.description}</span>
+        </li>
+      ))}
+    </ol>
+    <a class="all-link" href="/projects">
+      All projects &rarr;
+    </a>
+  </section>
+</BaseLayout>
+<style>
+  section + section {
+    margin-block-start: var(--spacing-8);
+  }
+
+  section h2 {
+    font-size: var(--text-lg);
+  }
+
+  .list-section {
+    font-size: var(--text-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-5);
+
+    ol {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding-inline-start: 0;
+      gap: var(--spacing-3);
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      gap: var(--spacing-1) var(--spacing-2);
+    }
+
+    .name {
+      grid-column: 1;
+      font-weight: 400;
+    }
+
+    .timeframe {
+      grid-column: 3;
+      color: var(--color-text-secondary);
+    }
+
+    .description {
+      grid-column: 1 / -1;
+      color: var(--color-text-secondary);
+    }
+
+    .all-link {
+      align-self: end;
+    }
+  }
+
+  /* Decorative dash. Use only on an empty tag like <span> so it's skipped by screen readers. */
+  .dash {
+    border-block-start: 1px dashed var(--color-muted);
+    flex-grow: 1;
+    height: 0;
+    display: block;
+    align-self: center;
+  }
+
+  /* Tailwind's sr-only class: https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/tailwindcss/src/utilities.ts#L603 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+</style>
