@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { EXPERIENCES, PROJECTS } from "@/consts"
+import Timeframe from "@/components/Timeframe.astro"
 ---
 
 <BaseLayout>
@@ -24,7 +25,7 @@ import { EXPERIENCES, PROJECTS } from "@/consts"
         <li>
           <b class="name">{e.name}</b>
           <span class="dash" />
-          <time class="timeframe">{e.timeframe}</time>
+          <Timeframe class="timeframe" timeframe={e.timeframe} />
           <span class="description">{e.description}</span>
         </li>
       ))}
@@ -38,8 +39,7 @@ import { EXPERIENCES, PROJECTS } from "@/consts"
         <li>
           <b class="name">{p.name}</b>
           <span class="dash" />
-          {/* TODO: implement this as <time> tags. Needs to be two tags if the timeframe spans multiple years. If ongoing (present), wrap the "present" text in a span.*/}
-          <span class="timeframe">{p.timeframe}</span>
+          <Timeframe class="timeframe" timeframe={p.timeframe} />
           <span class="description">{p.description}</span>
         </li>
       ))}

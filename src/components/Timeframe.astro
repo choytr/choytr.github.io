@@ -1,0 +1,25 @@
+---
+import { type TimeFrame } from "@/types"
+import { type HTMLAttributes } from "astro/types"
+
+interface Props extends HTMLAttributes<"span"> {
+  timeframe: TimeFrame
+}
+
+const { timeframe, ...rest } = Astro.props
+---
+
+<span {...rest}>
+  {typeof timeframe === "number" && <time>{timeframe}</time>}
+  {/* If "present" is provided for the end, a <span> must be used because <time> doesn't understand "present." */}
+  {typeof timeframe !== "number" && (
+    <>
+      <time>{timeframe.start}</time>–
+      {timeframe.end === "present" ? (
+        <span>{timeframe.end}</span>
+      ) : (
+        <time>{timeframe.end}</time>
+      )}
+    </>
+  )}
+</span>
