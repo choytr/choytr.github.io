@@ -130,6 +130,7 @@ h6 {
   --spacing-9: 3rem; /* 48px */
 
   /* Text size system */
+  --text-xs: 0.875rem; /* 14px */
   --text-sm: 0.9375rem; /* 15px */
   --text-base: 1.0625rem; /* 17px */
   --text-lg: 1.25rem; /* 20px */
@@ -157,7 +158,7 @@ body {
   padding-inline: var(--mobile-padding);
   width: 100%;
   max-width: calc(600px + (2 * var(--mobile-padding)));
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 h1,
@@ -193,4 +194,26 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* Tailwind's sr-only class: https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/tailwindcss/src/utilities.ts#L603 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Decorative dashed line. Use only on an empty tag like <span> so it's skipped by screen readers. */
+.dash {
+  border-block-start: 1px dashed var(--color-muted);
+  flex-grow: 1;
+  height: 0;
+  display: block;
+  align-self: center;
 }

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import Timeframe from "@/components/Timeframe.astro"
 import { getCollection } from "astro:content"
+import EntryList from "@/components/EntryList.astro"
 
 const experiences = (await getCollection("experiences"))
   .map(entry => entry.data)
@@ -29,16 +29,7 @@ const projects = (await getCollection("projects"))
 
   <section class="list-section">
     <h2>Selected projects</h2>
-    <ol>
-      {projects.map(p => (
-        <li>
-          <b class="name">{p.link ? <a href={p.link}>{p.name}</a> : p.name}</b>
-          <span class="dash" />
-          <Timeframe class="timeframe" timeframe={p.timeframe} />
-          <span class="description">{p.description}</span>
-        </li>
-      ))}
-    </ol>
+    <EntryList list={projects} />
     <a class="all-link" href="/projects">
       All projects
     </a>
@@ -46,24 +37,7 @@ const projects = (await getCollection("projects"))
 
   <section class="list-section">
     <h2>Experience</h2>
-    <ol>
-      {experiences.map(e => (
-        <li>
-          <b class="name">
-            {e.link ? (
-              <a href={e.link} rel="noreferrer">
-                {e.name}
-              </a>
-            ) : (
-              e.name
-            )}
-          </b>
-          <span class="dash" />
-          <Timeframe class="timeframe" timeframe={e.timeframe} />
-          <span class="description">{e.role}</span>
-        </li>
-      ))}
-    </ol>
+    <EntryList list={experiences.map(e => ({ ...e, description: e.role }))} />
   </section>
 </BaseLayout>
 <style>
@@ -71,76 +45,20 @@ const projects = (await getCollection("projects"))
     margin-block-start: var(--spacing-8);
   }
 
-  section h2 {
-    font-size: var(--text-lg);
-  }
-
   .list-section {
-    font-size: var(--text-sm);
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-6);
+    gap: var(--spacing-5);
 
-    ol {
-      display: flex;
-      flex-direction: column;
-      list-style: none;
-      padding-inline-start: 0;
-      gap: var(--spacing-3);
-    }
-
-    li {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: baseline;
-      gap: var(--spacing-1) var(--spacing-2);
-    }
-
-    .name {
-      grid-column: 1;
-      font-weight: 400;
-      a {
-        text-underline-offset: var(--low-underline);
-        color: var(--color-text-primary);
-      }
-    }
-
-    .timeframe {
-      grid-column: 3;
-      color: var(--color-text-secondary);
-    }
-
-    .description {
-      grid-column: 1 / -1;
-      color: var(--color-text-secondary);
+    h2 {
+      font-size: var(--text-lg);
     }
 
     .all-link {
       width: fit-content;
       text-underline-offset: var(--low-underline);
       color: var(--color-text-primary);
+      font-size: var(--text-sm);
     }
-  }
-
-  /* Decorative dash. Use only on an empty tag like <span> so it's skipped by screen readers. */
-  .dash {
-    border-block-start: 1px dashed var(--color-muted);
-    flex-grow: 1;
-    height: 0;
-    display: block;
-    align-self: center;
-  }
-
-  /* Tailwind's sr-only class: https://github.com/tailwindlabs/tailwindcss/blob/4a74dde2ee972de7f58548ac6f8b626ffc19f002/packages/tailwindcss/src/utilities.ts#L603 */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
   }
 </style>

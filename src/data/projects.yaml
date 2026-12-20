@@ -24,14 +24,15 @@ npm-developer-survey:
   timeframe: 2025
 ai-catering:
   name: AI catering app
-  description: Undergraduate capstone project, continued under contract with the client.
+  description: Capstone project. Development ongoing with Malama Go.
+  link: /projects/ai-catering
   timeframe: 2025
   featured: true
 rainfall-atlas:
   name: Rainfall Atlas of Hawaiʻi
   description: Rebuilt a deprecated rainfall visualization app.
+  link: /projects/rainfall-atlas
   timeframe:
     start: 2023
     end: 2025
-  link: https://rainfall.geography.hawaii.edu
   featured: true

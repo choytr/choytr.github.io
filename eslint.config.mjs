@@ -12,5 +12,5 @@ export default defineConfig(globalIgnores([".astro/", "dist/"]), {
     tseslint.configs.recommended,
     eslintPluginAstro.configs.recommended,
   ],
-  rules: {},
+  rules: { "@typescript-eslint/no-import-type-side-effects": "error" },
 })

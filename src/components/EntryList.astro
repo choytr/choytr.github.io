@@ -1,0 +1,93 @@
+---
+import UpRight from "@/components/UpRight.astro"
+import Timeframe from "@/components/Timeframe.astro"
+import type { Timeframe as TimeframeType } from "@/types"
+
+interface Props {
+  list: {
+    name: string
+    description: string
+    link?: string
+    timeframe: TimeframeType
+  }[]
+}
+
+const { list } = Astro.props
+
+const linkIsExternal = (link?: string) =>
+  link !== undefined && !link.startsWith("/")
+---
+
+<ol>
+  {list.map(i => {
+    const linkExternal = linkIsExternal(i.link)
+    return (
+      <li>
+        <b class="name">
+          {i.link ? (
+            <a
+              href={i.link}
+              target={linkExternal ? "_blank" : undefined}
+              rel={linkExternal ? "noreferrer" : undefined}
+            >
+              {i.name}
+              <span class="sr-only">(opens in a new tab)</span>
+              {linkExternal && <UpRight class="up-right" />}
+            </a>
+          ) : (
+            i.name
+          )}
+        </b>
+        <span class="dash" />
+        <Timeframe class="timeframe" timeframe={i.timeframe} />
+        <span class="description">{i.description}</span>
+      </li>
+    )
+  })}
+</ol>
+<style>
+  ol {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding-inline-start: 0;
+    gap: var(--spacing-3);
+    font-size: var(--text-sm);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: var(--spacing-1) var(--spacing-2);
+  }
+
+  .name {
+    grid-column: 1;
+    font-weight: 400;
+    a {
+      text-underline-offset: var(--low-underline);
+      color: var(--color-text-primary);
+    }
+
+    .up-right {
+      display: inline-block;
+      height: 1ex;
+      width: auto;
+      margin-inline-start: var(--spacing-1);
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .timeframe {
+    grid-column: 3;
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  .description {
+    grid-column: 1 / -1;
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+  }
+</style>

@@ -1,9 +1,9 @@
 ---
-import { type TimeFrame } from "@/types"
-import { type HTMLAttributes } from "astro/types"
+import type { Timeframe } from "@/types"
+import type { HTMLAttributes } from "astro/types"
 
 interface Props extends HTMLAttributes<"span"> {
-  timeframe: TimeFrame
+  timeframe: Timeframe
 }
 
 const { timeframe, ...rest } = Astro.props
