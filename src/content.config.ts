@@ -28,6 +28,7 @@ const experiences = defineCollection({
       name: z.string(),
       role: z.string(),
       timeframe: zTimeframe,
+      link: z.string().optional(),
       order: z.number(),
     }),
 })
@@ -39,6 +40,7 @@ const projects = defineCollection({
       name: z.string(),
       description: z.string(),
       timeframe: zTimeframe,
+      link: z.string().optional(),
       featured: z.boolean().optional(),
       order: z.number(),
     }),

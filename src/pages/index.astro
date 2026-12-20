@@ -32,9 +32,7 @@ const projects = (await getCollection("projects"))
     <ol>
       {projects.map(p => (
         <li>
-          <b class="name">
-            <a href="/">{p.name}</a>
-          </b>
+          <b class="name">{p.link ? <a href={p.link}>{p.name}</a> : p.name}</b>
           <span class="dash" />
           <Timeframe class="timeframe" timeframe={p.timeframe} />
           <span class="description">{p.description}</span>
@@ -52,7 +50,13 @@ const projects = (await getCollection("projects"))
       {experiences.map(e => (
         <li>
           <b class="name">
-            <a href="/">{e.name}</a>
+            {e.link ? (
+              <a href={e.link} rel="noreferrer">
+                {e.name}
+              </a>
+            ) : (
+              e.name
+            )}
           </b>
           <span class="dash" />
           <Timeframe class="timeframe" timeframe={e.timeframe} />

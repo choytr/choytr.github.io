@@ -1,20 +1,24 @@
 mgo:
   name: Malama Go
   role: Contractor
+  link: https://malamago.com
   timeframe:
     start: 2025
     end: present
 zippys-internship:
   name: Piʻikū Co. x Zippy’s
   role: Intern
+  link: https://piiku.co
   timeframe: 2025
 vanta-internship:
-  name: Vanta.gg
+  name: Vanta
   role: Intern
+  link: https://www.vantaesports.com
   timeframe: 2023
 hcdp-reu:
   name: Hawaii Climate Data Portal
   role: REU Student
+  link: https://hawaii.edu/climate-data-portal
   timeframe:
     start: 2023
     end: 2025
