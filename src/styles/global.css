@@ -138,6 +138,8 @@ h6 {
 
   /* Space to leave on the sides for mobile */
   --mobile-padding: var(--spacing-5);
+
+  --low-underline: 0.3em;
 }
 
 /* Site styles */

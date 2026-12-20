@@ -32,7 +32,7 @@
   /* Links */
   a {
     text-decoration: underline;
-    text-underline-offset: 0.3em;
+    text-underline-offset: var(--low-underline);
     /* Sets the underline color to the link's color at half the opacity */
     text-decoration-color: rgb(from currentColor r g b / 0.5);
   }

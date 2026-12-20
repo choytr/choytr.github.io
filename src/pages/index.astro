@@ -32,7 +32,9 @@ const projects = (await getCollection("projects"))
     <ol>
       {projects.map(p => (
         <li>
-          <b class="name">{p.name}</b>
+          <b class="name">
+            <a href="/">{p.name}</a>
+          </b>
           <span class="dash" />
           <Timeframe class="timeframe" timeframe={p.timeframe} />
           <span class="description">{p.description}</span>
@@ -49,7 +51,9 @@ const projects = (await getCollection("projects"))
     <ol>
       {experiences.map(e => (
         <li>
-          <b class="name">{e.name}</b>
+          <b class="name">
+            <a href="/">{e.name}</a>
+          </b>
           <span class="dash" />
           <Timeframe class="timeframe" timeframe={e.timeframe} />
           <span class="description">{e.role}</span>
@@ -71,7 +75,7 @@ const projects = (await getCollection("projects"))
     font-size: var(--text-sm);
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-5);
+    gap: var(--spacing-6);
 
     ol {
       display: flex;
@@ -91,6 +95,10 @@ const projects = (await getCollection("projects"))
     .name {
       grid-column: 1;
       font-weight: 400;
+      a {
+        text-underline-offset: var(--low-underline);
+        color: var(--color-text-primary);
+      }
     }
 
     .timeframe {
@@ -104,7 +112,9 @@ const projects = (await getCollection("projects"))
     }
 
     .all-link {
-      align-self: end;
+      width: fit-content;
+      text-underline-offset: var(--low-underline);
+      color: var(--color-text-primary);
     }
   }
 
