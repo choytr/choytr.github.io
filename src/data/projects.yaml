@@ -1,6 +1,7 @@
 portfolio:
   name: This site
   description: My portfolio.
+  link: /projects/portfolio
   timeframe: 2026
 pisa-2025-viz:
   name: PISA 2025 Viz
@@ -8,10 +9,6 @@ pisa-2025-viz:
   timeframe: 2026
   link: https://pisa-2025-viz.netlify.app
   featured: true
-ai-wod:
-  name: AI in the WOD
-  description: Research paper on cognitive offloading in AI use in software engineering education.
-  timeframe: 2026
 where-da-bus:
   name: Where Da Bus
   description: Replacement for Da Bus, a deprecated bus-tracking app for Hawaiʻi.
@@ -33,6 +30,6 @@ rainfall-atlas:
   description: Rebuilt a deprecated rainfall visualization app.
   link: /projects/rainfall-atlas
   timeframe:
-    start: 2023
+    start: 2024
     end: 2025
   featured: true

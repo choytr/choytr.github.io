@@ -130,12 +130,12 @@ h6 {
   --spacing-9: 3rem; /* 48px */
 
   /* Text size system */
-  --text-xs: 0.875rem; /* 14px */
-  --text-sm: 0.9375rem; /* 15px */
+  --text-xs: 0.9375rem; /* 15px */
+  --text-sm: 1rem; /* 16px */
   --text-base: 1.0625rem; /* 17px */
   --text-lg: 1.25rem; /* 20px */
   --text-xl: 1.5rem; /* 24px */
-  --text-2xl: 1.875rem; /* 30px */
+  --text-2xl: 2rem; /* 32px */
 
   /* Space to leave on the sides for mobile */
   --mobile-padding: var(--spacing-5);
@@ -167,7 +167,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 600;
+  font-weight: 500;
   font-family: var(--font-heading), sans-serif;
   color: var(--color-text-primary);
   text-wrap: balance;
@@ -176,6 +176,7 @@ h6 {
 
 h1 {
   font-size: var(--text-2xl);
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 

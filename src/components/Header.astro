@@ -30,11 +30,13 @@ import HeaderLink from "./HeaderLink.astro"
     font-weight: 600;
     font-family: var(--font-heading);
     text-decoration: none;
+    text-wrap: nowrap;
   }
 
   .header-nav {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--spacing-4);
+    font-size: var(--text-xs);
   }
 </style>

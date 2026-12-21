@@ -1,5 +1,6 @@
 ---
-import UpRight from "@/components/UpRight.astro"
+import ArrowUpRight from "@/components/ArrowUpRight.astro"
+import ArrowRight from "@/components/ArrowRight.astro"
 import Timeframe from "@/components/Timeframe.astro"
 import type { Timeframe as TimeframeType } from "@/types"
 
@@ -31,8 +32,11 @@ const linkIsExternal = (link?: string) =>
               rel={linkExternal ? "noreferrer" : undefined}
             >
               {i.name}
-              <span class="sr-only">(opens in a new tab)</span>
-              {linkExternal && <UpRight class="up-right" />}
+              {linkExternal && (
+                <span class="sr-only">(opens in a new tab)</span>
+              )}
+              {linkExternal && <ArrowUpRight class="arrow" />}
+              {!linkExternal && <ArrowRight class="arrow" />}
             </a>
           ) : (
             i.name
@@ -52,7 +56,6 @@ const linkIsExternal = (link?: string) =>
     list-style: none;
     padding-inline-start: 0;
     gap: var(--spacing-3);
-    font-size: var(--text-sm);
   }
 
   li {
@@ -65,12 +68,14 @@ const linkIsExternal = (link?: string) =>
   .name {
     grid-column: 1;
     font-weight: 400;
+    font-size: var(--text-base);
+
     a {
       text-underline-offset: var(--low-underline);
       color: var(--color-text-primary);
     }
 
-    .up-right {
+    .arrow {
       display: inline-block;
       height: 1ex;
       width: auto;
@@ -82,12 +87,13 @@ const linkIsExternal = (link?: string) =>
   .timeframe {
     grid-column: 3;
     color: var(--color-text-secondary);
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
   }
 
   .description {
     grid-column: 1 / -1;
     color: var(--color-text-secondary);
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
   }
 </style>
