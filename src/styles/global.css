@@ -128,6 +128,7 @@ h6 {
   --spacing-7: 2rem; /* 32px */
   --spacing-8: 2.5rem; /* 40px */
   --spacing-9: 3rem; /* 48px */
+  --spacing-10: 4rem; /* 64px */
 
   /* Text size system */
   --text-xs: 0.9375rem; /* 15px */
@@ -161,32 +162,41 @@ body {
   line-height: 1.6;
 }
 
+/* Use .heading-lg, .heading-md, and .heading-sm when you want to style something like a heading but don't want to use the exact heading tag to get the styles. */
+/* h4-6 are not styled - don't use them. */
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
+.heading-lg,
+.heading-md,
+.heading-sm {
   font-family: var(--font-heading), sans-serif;
   color: var(--color-text-primary);
-  text-wrap: balance;
   line-height: 1.2;
+  text-wrap: balance;
+  
+  font-weight: var(--heading-weight);
+  font-size: var(--heading-size);
+  letter-spacing: var(--heading-tracking);
 }
 
-h1 {
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+h1,
+.heading-lg {
+  --heading-weight: 600;
+  --heading-size: var(--text-2xl);
+  --heading-tracking: -0.025em;
 }
-
-h2 {
-  font-size: var(--text-xl);
-  letter-spacing: -0.015em;
+h2,
+.heading-md {
+  --heading-weight: 500;
+  --heading-size: var(--text-xl);
+  --heading-tracking: -0.015em;
 }
-
-h3 {
-  font-size: var(--text-lg);
+h3,
+.heading-sm {
+  --heading-weight: 500;
+  --heading-size: var(--text-lg);
+  --heading-tracking: normal;
 }
 
 a {

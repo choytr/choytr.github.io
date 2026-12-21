@@ -4,7 +4,7 @@ import HeaderLink from "./HeaderLink.astro"
 ---
 
 <header class="site-header">
-  <a class="wordmark" href="/">
+  <a class="wordmark heading-sm" href="/">
     {SITE_TITLE}
   </a>
   <nav class="header-nav">
@@ -25,10 +25,8 @@ import HeaderLink from "./HeaderLink.astro"
   }
 
   .wordmark {
-    color: var(--color-text-primary);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    font-family: var(--font-heading);
+    --heading-weight: 600;
+    line-height: inherit;
     text-decoration: none;
     text-wrap: nowrap;
   }

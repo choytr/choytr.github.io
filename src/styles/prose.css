@@ -10,7 +10,7 @@
     margin-block-start: 1.25em;
   }
 
-  /* Headings */
+  /* Headings (don't use h4-6) */
   h1 {
     margin-block: var(--spacing-8) var(--spacing-3);
   }
@@ -20,12 +20,6 @@
   }
 
   h3 {
-    margin-block: var(--spacing-6) var(--spacing-3);
-  }
-
-  h4,
-  h5,
-  h6 {
     margin-block: var(--spacing-6) var(--spacing-3);
   }
 
