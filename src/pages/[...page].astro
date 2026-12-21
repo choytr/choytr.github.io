@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from "astro"
+import { type CollectionEntry, getCollection, render } from "astro:content"
+import Post from "@/layouts/Post.astro"
+
+export const getStaticPaths = (async () => {
+  const pages = await getCollection("pages")
+  return pages.map(page => ({ params: { page: page.id }, props: page }))
+}) satisfies GetStaticPaths
+
+type Props = CollectionEntry<"pages">
+const page = Astro.props
+
+const { Content } = await render(page)
+---
+
+<Post {...page.data}>
+  <Content />
+</Post>

@@ -1,0 +1,43 @@
+---
+import Timeframe from "@/components/Timeframe.astro"
+import Base from "./Base.astro"
+import type { Timeframe as TimeframeType } from "@/types"
+
+interface Props {
+  title: string
+  description?: string
+  timeframe?: TimeframeType
+}
+
+const { title, description, timeframe } = Astro.props
+---
+
+<Base>
+  <article class="prose">
+    <header class={timeframe || description ? "bottom-space" : undefined}>
+      <h1>{title}</h1>
+      {timeframe && <Timeframe class="timeframe" timeframe={timeframe} />}
+    </header>
+    <slot />
+  </article>
+</Base>
+<style>
+  header {
+    display: flex;
+    flex-direction: column;
+    /* gap: 1.25em; */
+  }
+
+  .description,
+  .timeframe {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+  .timeframe {
+    font-family: var(--font-mono);
+  }
+  .bottom-space {
+    margin-block-end: var(--spacing-7);
+  }
+</style>

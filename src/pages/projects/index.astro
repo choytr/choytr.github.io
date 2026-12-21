@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content"
-import BaseLayout from "@/layouts/BaseLayout.astro"
+import Base from "@/layouts/Base.astro"
 import EntryList from "@/components/EntryList.astro"
 
 const projects = (await getCollection("projects"))
@@ -8,7 +8,7 @@ const projects = (await getCollection("projects"))
   .toSorted((a, b) => a.order - b.order)
 ---
 
-<BaseLayout>
+<Base>
   <section class="prose">
     <h1>Projects</h1>
     <p>
@@ -20,7 +20,7 @@ const projects = (await getCollection("projects"))
   <section>
     <EntryList list={projects} />
   </section>
-</BaseLayout>
+</Base>
 <style>
   section + section {
     margin-block-start: var(--spacing-5);

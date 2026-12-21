@@ -16,7 +16,9 @@ import HeaderLink from "./HeaderLink.astro"
 <style>
   .site-header {
     display: flex;
+    flex-flow: row wrap;
     justify-content: space-between;
+    gap: var(--spacing-2) var(--spacing-4);
     align-items: baseline;
 
     padding-block: 1rem;

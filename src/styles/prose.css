@@ -10,17 +10,28 @@
     margin-block-start: 1.25em;
   }
 
-  /* Headings (don't use h4-6) */
+  /* Heading spacings (don't use h4-6) */
   h1 {
-    margin-block: var(--spacing-8) var(--spacing-3);
+    --heading-space-before: var(--spacing-9);
+    --heading-space-after: var(--spacing-3);
   }
-
   h2 {
-    margin-block: var(--spacing-7) var(--spacing-3);
+    --heading-space-before: var(--spacing-8);
+    --heading-space-after: var(--spacing-3);
+  }
+  h3 {
+    --heading-space-before: var(--spacing-7);
+    --heading-space-after: var(--spacing-3);
   }
 
+  h1,
+  h2,
   h3 {
-    margin-block: var(--spacing-6) var(--spacing-3);
+    margin-block-end: var(--heading-space-after);
+  }
+  /* Only apply a start margin if it's not the first thing in the prose */
+  * + :is(h1, h2, h3) {
+    margin-block-start: var(--heading-space-before);
   }
 
   /* Links */
@@ -34,10 +45,5 @@
   a:hover {
     /* Bring it back to full opacity on hover */
     text-decoration-color: currentColor;
-  }
-
-  /* Override any top margins for the very first thing in the writing */
-  > :first-child {
-    margin-block-start: 0;
   }
 }

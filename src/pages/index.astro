@@ -1,5 +1,5 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro"
+import Base from "@/layouts/Base.astro"
 import { getCollection } from "astro:content"
 import EntryList from "@/components/EntryList.astro"
 import ArrowRight from "@/components/ArrowRight.astro"
@@ -14,14 +14,14 @@ const projects = (await getCollection("projects"))
   .filter(p => p.featured)
 ---
 
-<BaseLayout>
+<Base>
   <section class="prose">
     <h1 class="sr-only">Truman Choy</h1>
     <p>
       Hi, I’m Truman! I’m a master’s student at University of Hawaiʻi at Mānoa
       studying computer science, expecting to graduate in Spring 2027. I’m also
       a software developer working on the{" "}
-      <a href="https://malamago.com" target="_blank" rel="noreferrer">
+      <a href="https://malamago.com" rel="noreferrer">
         Malama Go
       </a>{" "}
       platform.
@@ -51,10 +51,10 @@ const projects = (await getCollection("projects"))
       <EntryList list={experiences.map(e => ({ ...e, description: e.role }))} />
     </section>
   )}
-</BaseLayout>
+</Base>
 <style>
   section + section {
-    margin-block-start: var(--spacing-9);
+    margin-block-start: var(--spacing-8);
   }
 
   .list-section {

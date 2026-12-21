@@ -3,7 +3,7 @@ import { glob, file } from "astro/loaders"
 import { z } from "astro/zod"
 import { parse } from "yaml"
 
-export const zTimeframe = z
+export const timeframeSchema = z
   .int()
   .or(z.object({ start: z.int(), end: z.int().or(z.literal("present")) }))
 
@@ -27,7 +27,7 @@ const experiences = defineCollection({
     z.object({
       name: z.string(),
       role: z.string(),
-      timeframe: zTimeframe,
+      timeframe: timeframeSchema,
       link: z.string().optional(),
       order: z.number(),
     }),
@@ -39,7 +39,7 @@ const projects = defineCollection({
     z.object({
       name: z.string(),
       description: z.string(),
-      timeframe: zTimeframe,
+      timeframe: timeframeSchema,
       link: z.string().optional(),
       featured: z.boolean().optional(),
       order: z.number(),
@@ -54,8 +54,18 @@ const projectPosts = defineCollection({
       id: reference("projects"),
       title: z.string(),
       description: z.string(),
-      projectDate: zTimeframe,
+      projectDate: timeframeSchema,
     }),
 })
 
-export const collections = { experiences, projects, projectPosts }
+const pages = defineCollection({
+  loader: glob({ base: "./src/content/pages", pattern: "**/*.{md,mdx}" }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      timeframe: timeframeSchema.optional(),
+    }),
+})
+
+export const collections = { experiences, projects, projectPosts, pages }
