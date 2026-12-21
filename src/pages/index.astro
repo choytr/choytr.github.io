@@ -1,37 +1,27 @@
 ---
+import { render } from "astro:content"
 import Base from "@/layouts/Base.astro"
-import { getCollection } from "astro:content"
 import EntryList from "@/components/EntryList.astro"
 import ArrowRight from "@/components/ArrowRight.astro"
+import {
+  getDedicatedPage,
+  getOrderedExperiences,
+  getOrderedProjects,
+} from "@/collections"
 
-const experiences = (await getCollection("experiences"))
-  .map(entry => entry.data)
-  .toSorted((a, b) => a.order - b.order)
+const homeContent = await getDedicatedPage("home")
 
-const projects = (await getCollection("projects"))
-  .map(entry => entry.data)
-  .toSorted((a, b) => a.order - b.order)
-  .filter(p => p.featured)
+const experiences = await getOrderedExperiences()
+const projects = (await getOrderedProjects()).filter(p => p.featured)
+
+const { title } = homeContent.data
+const { Content } = await render(homeContent)
 ---
 
 <Base>
   <section class="prose">
-    <h1 class="sr-only">Truman Choy</h1>
-    <p>
-      Hi, I’m Truman! I’m a master’s student at University of Hawaiʻi at Mānoa
-      studying computer science, expecting to graduate in Spring 2027. I’m also
-      a software developer working on the{" "}
-      <a href="https://malamago.com" rel="noreferrer">
-        Malama Go
-      </a>{" "}
-      platform.
-    </p>
-    <p>
-      I think a lot about developer agency as programming continues to be
-      abstracted away. Weirdly, the further AI pulls us away from the computer,
-      the more I find myself wanting to get closer to it.
-    </p>
-    <p>I think I'll code my next few projects by hand.</p>
+    <h1 class="sr-only">{title}</h1>
+    <Content />
   </section>
 
   {projects.length > 0 && (

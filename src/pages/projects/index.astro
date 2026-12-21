@@ -1,21 +1,21 @@
 ---
-import { getCollection } from "astro:content"
+import { render } from "astro:content"
 import Base from "@/layouts/Base.astro"
 import EntryList from "@/components/EntryList.astro"
+import { getDedicatedPage, getOrderedProjects } from "@/collections"
 
-const projects = (await getCollection("projects"))
-  .map(entry => entry.data)
-  .toSorted((a, b) => a.order - b.order)
+const projectsContent = await getDedicatedPage("projects")
+
+const projects = await getOrderedProjects()
+
+const { title } = projectsContent.data
+const { Content } = await render(projectsContent)
 ---
 
 <Base>
   <section class="prose">
-    <h1>Projects</h1>
-    <p>
-      A list of some interesting things I've done. Sometimes I'll write about my
-      thoughts on a project and how it’s shaped me as a developer and as a
-      person.
-    </p>
+    <h1>{title}</h1>
+    <Content />
   </section>
   <section>
     <EntryList list={projects} />

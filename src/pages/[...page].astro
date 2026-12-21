@@ -1,10 +1,11 @@
 ---
 import type { GetStaticPaths } from "astro"
-import { type CollectionEntry, getCollection, render } from "astro:content"
+import { type CollectionEntry, render } from "astro:content"
 import Post from "@/layouts/Post.astro"
+import { getPages } from "@/collections"
 
 export const getStaticPaths = (async () => {
-  const pages = await getCollection("pages")
+  const pages = await getPages()
   return pages.map(page => ({ params: { page: page.id }, props: page }))
 }) satisfies GetStaticPaths
 
