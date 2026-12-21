@@ -13,10 +13,10 @@ export const getStaticPaths = (async () => {
 type Props = CollectionEntry<"projects">
 
 const project = Astro.props
-const { name, timeframe } = project.data
+const { name, description, timeframe } = project.data
 const { Content } = await render(project)
 ---
 
-<Post {...project.data} title={name} timeframe={timeframe}>
+<Post title={name} description={description} timeframe={timeframe}>
   <Content />
 </Post>

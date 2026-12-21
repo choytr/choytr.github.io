@@ -17,7 +17,7 @@ const { title } = projectsContent.data
 const { Content } = await render(projectsContent)
 ---
 
-<Base>
+<Base title={title}>
   <section class="prose">
     <h1>{title}</h1>
     <Content />

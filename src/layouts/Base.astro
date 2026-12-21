@@ -11,17 +11,14 @@ interface Props extends HTMLAttributes<"main"> {
   description?: string
 }
 
-const {
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
-  ...rest
-} = Astro.props
+const { title, description = SITE_DESCRIPTION, ...rest } = Astro.props
+const pageTitle = `${title ? title + " | " : ""}${SITE_TITLE}`
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={pageTitle} description={description} />
   </head>
   <body>
     <Header />

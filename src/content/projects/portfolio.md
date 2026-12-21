@@ -1,6 +1,6 @@
 ---
-name: "This site"
-description: "My portfolio."
+name: "My portfolio"
+description: "Built from a barebones Astro template."
 timeframe: 2026
 post: true
 ---

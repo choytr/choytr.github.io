@@ -12,7 +12,7 @@ interface Props {
 const { title, description, timeframe } = Astro.props
 ---
 
-<Base>
+<Base title={title} description={description}>
   <article class="prose">
     <header class={timeframe || description ? "bottom-space" : undefined}>
       <h1>{title}</h1>
