@@ -8,7 +8,7 @@ export type DedicatedPage = (typeof DEDICATED_PAGES)[number]
 
 // Manually sync this list with the projects in content/projects. Each project post there must have an order here.
 export const PROJECTS_ORDER = [
-  "portfolio",
+  // "portfolio",
   "pisa-2025-viz",
   "where-da-bus",
   "npm-developer-survey",

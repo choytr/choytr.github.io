@@ -34,7 +34,10 @@ const experiences = defineCollection({
 })
 
 const projects = defineCollection({
-  loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
+  loader: glob({
+    base: "./src/content/projects",
+    pattern: ["**/*.{md,mdx}", "!**/_*"],
+  }),
   schema: () =>
     z.object({
       name: z.string(),
@@ -47,7 +50,10 @@ const projects = defineCollection({
 })
 
 const pages = defineCollection({
-  loader: glob({ base: "./src/content/pages", pattern: "**/*.{md,mdx}" }),
+  loader: glob({
+    base: "./src/content/pages",
+    pattern: ["**/*.{md,mdx}", "!**/_*"],
+  }),
   schema: () =>
     z.object({
       title: z.string(),

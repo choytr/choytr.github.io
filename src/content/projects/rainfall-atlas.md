@@ -4,7 +4,7 @@ description: "Rebuilt a deprecated rainfall visualization app."
 timeframe:
   start: 2024
   end: 2025
-post: true
+post: false
 link: "https://rainfall.geography.hawaii.edu"
 featured: true
 ---
