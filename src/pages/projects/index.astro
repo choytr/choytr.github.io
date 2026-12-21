@@ -3,10 +3,15 @@ import { render } from "astro:content"
 import Base from "@/layouts/Base.astro"
 import EntryList from "@/components/EntryList.astro"
 import { getDedicatedPage, getOrderedProjects } from "@/collections"
+import { projectUrl } from "@/utils"
 
 const projectsContent = await getDedicatedPage("projects")
 
 const projects = await getOrderedProjects()
+const projectList = projects.map(p => ({
+  ...p.data,
+  link: p.data.post ? projectUrl(p.id) : p.data.link,
+}))
 
 const { title } = projectsContent.data
 const { Content } = await render(projectsContent)
@@ -18,7 +23,7 @@ const { Content } = await render(projectsContent)
     <Content />
   </section>
   <section>
-    <EntryList list={projects} />
+    <EntryList list={projectList} />
   </section>
 </Base>
 <style>

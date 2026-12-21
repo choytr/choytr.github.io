@@ -1,4 +1,4 @@
-import { defineCollection, reference } from "astro:content"
+import { defineCollection } from "astro:content"
 import { glob, file } from "astro/loaders"
 import { z } from "astro/zod"
 import { parse } from "yaml"
@@ -28,33 +28,21 @@ const experiences = defineCollection({
       name: z.string(),
       role: z.string(),
       timeframe: timeframeSchema,
-      link: z.string().optional(),
+      link: z.url().optional(),
       order: z.number(),
     }),
 })
 
 const projects = defineCollection({
-  loader: file("./src/data/projects.yaml", { parser: parseYamlWithOrder }),
+  loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
   schema: () =>
     z.object({
       name: z.string(),
-      description: z.string(),
+      description: z.string().optional(),
       timeframe: timeframeSchema,
-      link: z.string().optional(),
+      post: z.boolean().optional(),
+      link: z.url().optional(),
       featured: z.boolean().optional(),
-      order: z.number(),
-    }),
-})
-
-const projectPosts = defineCollection({
-  loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
-  // Type-check frontmatter using a schema
-  schema: () =>
-    z.object({
-      id: reference("projects"),
-      title: z.string(),
-      description: z.string(),
-      projectDate: timeframeSchema,
     }),
 })
 
@@ -68,4 +56,4 @@ const pages = defineCollection({
     }),
 })
 
-export const collections = { experiences, projects, projectPosts, pages }
+export const collections = { experiences, projects, pages }

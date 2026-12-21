@@ -7,7 +7,7 @@ import type { Timeframe as TimeframeType } from "@/types"
 interface Props {
   list: {
     name: string
-    description: string
+    description?: string
     link?: string
     timeframe: TimeframeType
   }[]
@@ -44,7 +44,7 @@ const linkIsExternal = (link?: string) =>
         </b>
         <span class="dash" />
         <Timeframe class="timeframe" timeframe={i.timeframe} />
-        <span class="description">{i.description}</span>
+        {i.description && <span class="description">{i.description}</span>}
       </li>
     )
   })}

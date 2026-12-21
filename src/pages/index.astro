@@ -8,11 +8,23 @@ import {
   getOrderedExperiences,
   getOrderedProjects,
 } from "@/collections"
+import { projectUrl } from "@/utils"
 
 const homeContent = await getDedicatedPage("home")
 
+const featuredProjects = (await getOrderedProjects()).filter(
+  p => p.data.featured,
+)
 const experiences = await getOrderedExperiences()
-const projects = (await getOrderedProjects()).filter(p => p.featured)
+
+const projectList = featuredProjects.map(p => ({
+  ...p.data,
+  link: p.data.post ? projectUrl(p.id) : p.data.link,
+}))
+const experienceList = experiences.map(e => ({
+  ...e.data,
+  description: e.data.role,
+}))
 
 const { title } = homeContent.data
 const { Content } = await render(homeContent)
@@ -24,10 +36,10 @@ const { Content } = await render(homeContent)
     <Content />
   </section>
 
-  {projects.length > 0 && (
+  {projectList.length > 0 && (
     <section class="list-section">
       <h2>Selected projects</h2>
-      <EntryList list={projects} />
+      <EntryList list={projectList} />
       <a class="all-link" href="/projects">
         All projects
         <ArrowRight class="arrow" />
@@ -35,10 +47,10 @@ const { Content } = await render(homeContent)
     </section>
   )}
 
-  {experiences.length > 0 && (
+  {experienceList.length > 0 && (
     <section class="list-section">
       <h2>Experience</h2>
-      <EntryList list={experiences.map(e => ({ ...e, description: e.role }))} />
+      <EntryList list={experienceList} />
     </section>
   )}
 </Base>
