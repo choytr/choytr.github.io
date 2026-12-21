@@ -131,8 +131,7 @@ h6 {
   --spacing-10: 4rem; /* 64px */
 
   /* Text size system */
-  --text-xs: 0.9375rem; /* 15px */
-  --text-sm: 1rem; /* 16px */
+  --text-sm: 0.9375rem; /* 15px */
   --text-base: 1.0625rem; /* 17px */
   --text-lg: 1.25rem; /* 20px */
   --text-xl: 1.5rem; /* 24px */
@@ -174,7 +173,7 @@ h3,
   color: var(--color-text-primary);
   line-height: 1.2;
   text-wrap: balance;
-  
+
   font-weight: var(--heading-weight);
   font-size: var(--heading-size);
   letter-spacing: var(--heading-tracking);
