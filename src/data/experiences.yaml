@@ -14,11 +14,11 @@ vanta-internship:
   name: Vanta
   role: Intern
   link: https://www.vantaesports.com
-  timeframe: 2023
+  timeframe: 2024
 hcdp-reu:
-  name: Hawaiʻi Climate Data Portal
+  name: UH Cyberinfrastructure
   role: REU student
-  link: https://hawaii.edu/climate-data-portal
+  link: https://hawaii.edu/its/rci
   timeframe:
     start: 2023
     end: 2025

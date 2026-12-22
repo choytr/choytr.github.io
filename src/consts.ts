@@ -10,6 +10,7 @@ export type DedicatedPage = (typeof DEDICATED_PAGES)[number]
 export const PROJECTS_ORDER = [
   // "portfolio",
   "pisa-2025-viz",
+  "ai-in-the-wod",
   "where-da-bus",
   "npm-developer-survey",
   "ai-catering",

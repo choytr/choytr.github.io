@@ -1,6 +1,6 @@
 ---
 name: "Rainfall Atlas of Hawaiʻi"
-description: "Rebuilt a deprecated rainfall visualization app."
+description: "Rebuilt a deprecated rainfall visualization app during an REU."
 timeframe:
   start: 2024
   end: 2025
