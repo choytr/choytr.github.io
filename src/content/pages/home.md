@@ -2,7 +2,7 @@
 title: "Truman Choy"
 ---
 
-Hey! I’m a master’s student in computer science at the University of Hawaiʻi at Mānoa, expecting to graduate in Spring 2027. I’m also
+Hi! I’m a master’s student in computer science at the University of Hawaiʻi at Mānoa, expecting to graduate in Spring 2027. I’m also
 a software developer working on the [Malama Go](https://malamago.com) platform.
 
 I think a lot about developer agency as programming continues to be
