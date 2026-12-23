@@ -83,14 +83,14 @@ Files here will become a new page and route. For example, `pages/about.md` becom
 
 To add a new project entry, create a new markdown file with the following frontmatter structure:
 
-| Field       | Description                                              |          Type           | Required |
-| :---------- | :------------------------------------------------------- | :---------------------: | :------: |
-| name        | The project's name.                                      |        `string`         |   yes    |
-| description | A description for the project.                           |        `string`         |    no    |
-| timeframe   | What period of time you worked on it.                    | `number` or `Timeframe` |   yes    |
-| post        | Whether to create a dedicated post page for the project. |        `boolean`        |    no    |
-| link        | A valid URL related to the project.                      |          `url`          |    no    |
-| featured    | If `true`, its entry will show on the home page's list.  |        `boolean`        |    no    |
+| Field       | Description                                              |    Type     | Required |
+| :---------- | :------------------------------------------------------- | :---------: | :------: |
+| name        | The project's name.                                      |  `string`   |   yes    |
+| description | A description for the project.                           |  `string`   |    no    |
+| timeframe   | What period of time you worked on it.                    | `Timeframe` |   yes    |
+| post        | Whether to create a dedicated post page for the project. |  `boolean`  |    no    |
+| link        | A valid URL related to the project.                      |    `url`    |    no    |
+| featured    | If `true`, its entry will show on the home page's list.  |  `boolean`  |    no    |
 
 For example, `src/content/projects/my-project.md`:
 
@@ -116,12 +116,12 @@ If `post` is set to true, the project's entry will link to the project post's pa
 
 To add an entry for your work experience, edit `src/data/experiences.yaml`. Each entry should be keyed by a unique ID:
 
-| Field     | Description                 |          Type           | Required |
-| :-------- | :-------------------------- | :---------------------: | :------: |
-| name      | The organization's name.    |        `string`         |   yes    |
-| role      | Your role there.            |        `string`         |   yes    |
-| timeframe | When you worked there.      | `number` or `Timeframe` |   yes    |
-| link      | A URL for the organization. |          `url`          |    no    |
+| Field     | Description                 |    Type     | Required |
+| :-------- | :-------------------------- | :---------: | :------: |
+| name      | The organization's name.    |  `string`   |   yes    |
+| role      | Your role there.            |  `string`   |   yes    |
+| timeframe | When you worked there.      | `Timeframe` |   yes    |
+| link      | A URL for the organization. |    `url`    |    no    |
 
 For example:
 
