@@ -14,7 +14,7 @@ const { title, description, timeframe } = Astro.props
 
 <Base title={title} description={description}>
   <article class="prose">
-    <header class={timeframe || description ? "bottom-space" : undefined}>
+    <header class={timeframe ? "bottom-space" : undefined}>
       <h1>{title}</h1>
       {timeframe && <Timeframe class="timeframe" timeframe={timeframe} />}
     </header>

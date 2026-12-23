@@ -31,7 +31,7 @@ export async function getOrderedProjects() {
   )
   if (unaccounted.length) {
     throw new Error(
-      `Project(s) in content/projects were not accounted for in PROJECTS_ORDER. Add them to the order or delete them: ${unaccounted.map(u => u.id).join(", ")}.`,
+      `Project(s) in content/projects were not accounted for in PROJECTS_ORDER. Add them to the array or delete their files: ${unaccounted.map(u => u.id).join(", ")}.`,
     )
   }
 
